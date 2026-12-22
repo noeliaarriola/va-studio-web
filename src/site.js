@@ -27,6 +27,11 @@ export const hero = {
   enlace: wa('Quisiera reservar un turno.'),
 }
 
+export const presentacion = {
+  titulo: 'Un espacio para vos',
+  texto: 'Un lugar pensado para desconectar, cuidarte y disfrutar de un momento de bienestar.',
+}
+
 export const servicios = {
   titulo: '¿Por dónde empezás?',
   lineas: [

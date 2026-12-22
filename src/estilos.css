@@ -105,6 +105,22 @@ a:hover>.flecha,.panel:hover .flecha{transform:translateX(6px)}
 }
 @media(max-height:560px){.hero{min-height:auto}}
 
+/* Presentación: ramas que se dibujan con el scroll (--p va de 0 a 1) */
+.presentacion{--p:1;position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:min(86svh,820px);padding-block:clamp(88px,16svh,170px);text-align:center}
+.presentacion .bajada{max-width:25em;margin:clamp(18px,3svh,30px) auto 0;text-wrap:balance}
+.rama{position:absolute;z-index:-1;height:92%;aspect-ratio:2/3;overflow:visible;fill:none;stroke:var(--marsala);stroke-width:1.5;opacity:.5}
+.rama path{stroke-dasharray:1 1.2;stroke-dashoffset:calc(1.02 - 1.02*clamp(0,(var(--p) - var(--i,0))*4.4,1));transition:stroke-dashoffset .35s ease-out}
+.rama .rama__tallo{stroke-dashoffset:calc(1.02 - 1.02*clamp(0,var(--p)*1.35,1))}
+.rama--izq{left:clamp(-150px,calc(50vw - 780px),60px);bottom:-7%}
+.rama--der{right:clamp(-150px,calc(50vw - 780px),60px);top:-7%}
+@media(max-width:860px){
+  .presentacion{min-height:0;padding-block:clamp(190px,27svh,250px)}
+  .rama{height:min(300px,40%);stroke-width:2.2}
+  .rama--izq{left:-34px;bottom:-26px}
+  .rama--der{right:-34px;top:-26px}
+}
+@media(min-width:561px) and (max-width:860px){.rama{height:62%;stroke-width:1.7}}
+
 /* Servicios: tres paneles de foto, uno por línea del estudio */
 .servicios{display:flex;flex-direction:column;height:clamp(560px,calc(100svh - 62px),900px)}
 .servicios>.titulo{padding-block:clamp(32px,6.4svh,68px) clamp(24px,4.6svh,44px)}

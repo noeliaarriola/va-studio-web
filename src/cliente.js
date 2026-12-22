@@ -34,12 +34,17 @@ if (desplegar(location.hash.slice(1))) document.getElementById(location.hash.sli
 
 // Encabezado sólido y parallax del hero
 const hero = $('.hero'), fondo = $('.hero__fondo'), contenido = $('.hero__contenido'), pie = $('.hero__pie')
+const presentacion = $('.presentacion')
 let pendiente = false
 const mover = () => {
   pendiente = false
   const y = Math.max(0, scrollY), p = Math.min(1, y / hero.offsetHeight)
   header.classList.toggle('header--solido', y > hero.offsetHeight - 80)
   if (quieto) return
+  // Las ramas empiezan al asomar la sección y terminan cuando queda centrada
+  const c = presentacion.getBoundingClientRect(), centro = c.top + c.height / 2
+  const dibujo = (innerHeight * 0.88 + c.height / 2 - centro) / (innerHeight * 0.4 + c.height / 2)
+  presentacion.style.setProperty('--p', Math.min(1, Math.max(0, dibujo)).toFixed(3))
   fondo.style.transform = `translateY(${p * 22}%)`
   const q = Math.min(1, p / 0.75)
   contenido.style.transform = `translateY(${q * -38}%)`

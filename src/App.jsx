@@ -1,5 +1,6 @@
 import React from 'react'
-import { site, menu, hero, servicios, carta, nosotras, formacion, resenas, visitanos } from './site.js'
+import { Rama } from './Rama.jsx'
+import { site, menu, hero, presentacion, servicios, carta, nosotras, formacion, resenas, visitanos } from './site.js'
 
 const img = (f) => `img/${f}`
 const ext = (h) => (h.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' })
@@ -55,10 +56,23 @@ function Hero() {
         <div className="hero__acciones"><Boton href={hero.enlace}>{hero.boton}</Boton></div>
       </div>
       <div className="hero__pie contenedor">
-        <a href="#servicios" className="hero__scroll">
+        <a href="#presentacion" className="hero__scroll">
           <span>Deslizá para descubrir</span>
           <span className="hero__scroll-linea" aria-hidden="true" />
         </a>
+      </div>
+    </section>
+  )
+}
+
+function Presentacion() {
+  return (
+    <section id="presentacion" className="presentacion">
+      <Rama clase="rama--izq" tallo={[[70, 600], [40, 420], [230, 300], [190, 60]]} hojas={13} largo={104} ancho={17} apertura={44} />
+      <Rama clase="rama--der" tallo={[[330, 0], [370, 170], [180, 290], [225, 520]]} hojas={12} largo={74} ancho={31} apertura={58} />
+      <div className="contenedor">
+        <h2 className="titulo sube">{presentacion.titulo}</h2>
+        <p className="bajada sube">{presentacion.texto}</p>
       </div>
     </section>
   )
@@ -192,7 +206,7 @@ export default function App() {
     <>
       <a className="saltar" href="#servicios">Saltar al contenido</a>
       <Header />
-      <main><Hero /><Servicios /><Carta /><Nosotras /><Formacion /><Resenas /><Visitanos /></main>
+      <main><Hero /><Presentacion /><Servicios /><Carta /><Nosotras /><Formacion /><Resenas /><Visitanos /></main>
       <Pie />
     </>
   )
