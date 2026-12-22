@@ -1,0 +1,12 @@
+{
+  "name": "va-studio-web",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --servir",
+    "preview": "node build.mjs --incrustar"
+  },
+  "dependencies": { "esbuild": "^0.25.0", "react": "^19.0.0", "react-dom": "^19.0.0" }
+}
