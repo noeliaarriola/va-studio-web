@@ -23,6 +23,7 @@ async function generar() {
   const js = await mini('src/cliente.js', { format: 'iife' })
   let html = `<!doctype html>\n<html lang="es-AR">\n<head>\n${cabeza}\n<style>${css}</style>\n<script>document.documentElement.classList.add('js')</script>\n</head>\n<body>\n${cuerpo}\n<script>${js}</script>\n</body>\n</html>\n`
   if (incrustar) {
+    html = html.replace(/<iframe[^>]*><\/iframe>/, '<p style="padding:40px">El mapa de Google se ve en la web publicada.</p>')
     const tipos = { webp: 'image/webp', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' }
     html = html.replace(/<link rel="preload"[^>]*>/gi, '').replace(/ srcSet="[^"]*"/gi, '').replace(/(?<=["(])(?:img|fonts)\/[\w.-]+/g, (f) => `data:${tipos[f.split('.').pop()]};base64,${fs.readFileSync('public/' + f, 'base64')}`)
   } else {

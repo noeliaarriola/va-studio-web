@@ -1,6 +1,6 @@
 import React from 'react'
 import { Rama } from './Rama.jsx'
-import { site, menu, hero, presentacion, servicios, carta, nosotras, formacion, resenas, visitanos } from './site.js'
+import { site, menu, hero, presentacion, servicios, carta, nosotras, formacion, galeria, resenas, visitanos } from './site.js'
 
 const img = (f) => `img/${f}`
 const ext = (h) => (h.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' })
@@ -117,15 +117,52 @@ function Carta() {
   )
 }
 
+const Estrellas = () => (
+  <span className="estrellas" role="img" aria-label="5 de 5 estrellas">
+    {[0, 1, 2, 3, 4].map((i) => (
+      <svg key={i} width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2l3 6.3 6.8.9-5 4.8 1.3 6.8L12 17.7 5.9 21l1.3-6.8-5-4.8 6.8-.9z" /></svg>
+    ))}
+  </span>
+)
+
 function Resenas() {
   return (
     <section className="resenas contenedor">
-      <div className="resenas__cabeza sube"><h2>{resenas.titulo}</h2><p>{resenas.dato}</p></div>
+      <div className="resenas__cabeza sube">
+        <h2 className="titulo-chico">{resenas.titulo}</h2>
+        <a className="enlace" href={resenas.enlace} target="_blank" rel="noopener">{resenas.dato}<Flecha /></a>
+      </div>
       <ul className="sube">
-        {resenas.lista.map(([t, n, q]) => (
-          <li key={n}><blockquote>«{t}»</blockquote><p><strong>{n}</strong> {q}</p></li>
+        {resenas.lista.map((o) => (
+          <li key={o.nombre}>
+            <Estrellas />
+            <blockquote>«{o.texto}»</blockquote>
+            <div className="persona">
+              {o.foto
+                ? <img src={img(o.foto)} alt="" width="112" height="112" loading="lazy" />
+                : <span className="persona__inicial" aria-hidden="true">{o.nombre[0]}</span>}
+              <p><strong>{o.nombre}</strong>{o.servicio}</p>
+            </div>
+          </li>
         ))}
       </ul>
+    </section>
+  )
+}
+
+function Galeria() {
+  return (
+    <section className="galeria" aria-label={galeria.titulo}>
+      <div className="contenedor galeria__cabeza sube">
+        <h2 className="titulo-chico">{galeria.titulo}</h2>
+        <div className="galeria__botones">
+          <button type="button" data-mover="-1" aria-label="Fotos anteriores"><Flecha /></button>
+          <button type="button" data-mover="1" aria-label="Más fotos"><Flecha /></button>
+        </div>
+      </div>
+      <div className="tira" tabIndex="0" role="region" aria-label="Fotos del espacio">
+        {galeria.fotos.map((f) => <img key={f.foto} src={img(f.foto)} alt={f.alt} width={f.w} height={f.h} loading="lazy" />)}
+      </div>
     </section>
   )
 }
@@ -177,13 +214,12 @@ function Visitanos() {
         <address className="sube">
           <p>{site.direccion}</p>
           <p>{site.horario}</p>
+          <p>{site.telefono}</p>
           <a className="enlace" href={site.mapa} target="_blank" rel="noopener">Cómo llegar<Flecha /></a>
         </address>
         <div className="sube"><Boton href={visitanos.enlace} oscuro>{visitanos.boton}</Boton></div>
       </div>
-      <div className="visitanos__fotos">
-        {visitanos.fotos.map((f) => <div className="foto" key={f.foto}><img src={img(f.foto)} alt={f.alt} width="1000" height="1250" loading="lazy" /></div>)}
-      </div>
+      <div className="mapa"><iframe src={visitanos.mapa} title="VA Studio en Google Maps" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" /></div>
     </section>
   )
 }
@@ -206,7 +242,7 @@ export default function App() {
     <>
       <a className="saltar" href="#servicios">Saltar al contenido</a>
       <Header />
-      <main><Hero /><Presentacion /><Servicios /><Carta /><Nosotras /><Formacion /><Resenas /><Visitanos /></main>
+      <main><Hero /><Presentacion /><Servicios /><Carta /><Nosotras /><Formacion /><Galeria /><Resenas /><Visitanos /></main>
       <Pie />
     </>
   )

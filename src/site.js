@@ -154,14 +154,27 @@ export const formacion = {
   alt: 'Alumnas de VA Studio con sus certificados',
 }
 
-// Reseñas reales publicadas en Fresha (dic. 2026)
+// Opiniones reales de Google (dic. 2026). Si la persona manda su foto y la autoriza: foto: 'nombre.webp'
 export const resenas = {
   titulo: 'Lo que dicen de nosotras',
-  dato: '5,0 de promedio en 16 reseñas de Fresha',
+  dato: '5,0 en 15 opiniones de Google',
+  enlace: 'https://www.google.com/maps/place/VA+Studio/@-34.8573506,-58.5006868,17z/data=!4m6!3m5!1s0x95bcd7002ea2f683:0x92cbb7da1248c3fa!8m2!3d-34.8573506!4d-58.5006868!16s%2Fg%2F11z3_l8bkp',
   lista: [
-    ['Divinas las chicas! Masajes renovadores', 'Mecha', 'Masaje descontracturante'],
-    ['Excelente en lo que hacen! Muy recomendable.', 'Yami J.', 'Semipermanente'],
-    ['Como siempre todo lo mejor', 'Gladys G.', 'Masaje descontracturante'],
+    { texto: 'Un re masaje, muy recomendable.', nombre: 'Lucas Meconcelli', servicio: 'Masajes' },
+    { texto: '…las chicas son un amor. Excelente trabajo y atención.', nombre: 'Flavia Rivera', servicio: 'Faciales y manicura' },
+    { texto: 'La amabilidad y empatía de Mica es inigualable! Siempre con una sonrisa!!', nombre: 'Elizabeth Luna', servicio: 'Depilación definitiva' },
+  ],
+}
+
+export const galeria = {
+  titulo: 'Nuestro espacio',
+  fotos: [
+    { foto: 'recepcion.webp', alt: 'Recepción de VA Studio, con lámparas de mimbre y plantas', w: 1000, h: 1250 },
+    { foto: 'box.webp', alt: 'Gabinete de masajes con luz cálida', w: 700, h: 1672 },
+    { foto: 'velas.webp', alt: 'Velas, piedras y lavanda en el gabinete', w: 750, h: 774 },
+    { foto: 'flores.webp', alt: 'Uñas bordó, una vela encendida y flores frescas', w: 825, h: 1100 },
+    { foto: 'facial.webp', alt: 'Limpieza facial en el gabinete', w: 618, h: 1100 },
+    { foto: 'camilla.webp', alt: 'Camilla preparada a la luz de las velas', w: 682, h: 1100 },
   ],
 }
 
@@ -169,8 +182,6 @@ export const visitanos = {
   titulo: ['Te esperamos', 'en Canning.'],
   boton: 'Reservá tu turno',
   enlace: wa('Quisiera reservar un turno.'),
-  fotos: [
-    { foto: 'recepcion.webp', alt: 'Recepción de VA Studio, con lámparas de mimbre y plantas' },
-    { foto: 'box.webp', alt: 'Gabinete de masajes con luz cálida' },
-  ],
+  // Ficha oficial de VA Studio en Google Maps
+  mapa: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3274.5!2d-58.5006868!3d-34.8573506!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcd7002ea2f683%3A0x92cbb7da1248c3fa!2sVA%20Studio!5e0!3m2!1ses-419!2sar',
 }

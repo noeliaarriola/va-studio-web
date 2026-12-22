@@ -181,15 +181,32 @@ dl,dd{margin:0}
 .cursos>div{padding-block:clamp(10px,1.7svh,16px);border-top:1px solid var(--linea-b)}
 .cursos dt{font:400 clamp(23px,2vw,30px)/1.2 var(--display)}
 
-/* Reseñas */
-.resenas{padding-block:clamp(48px,9svh,96px)}
-.resenas__cabeza{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 32px;margin-bottom:clamp(24px,4svh,40px)}
-.resenas h2{font:400 clamp(30px,3.2vw,46px)/1.1 var(--display);letter-spacing:-.015em}
-.resenas__cabeza p,.resenas li p{color:var(--marsala)}
+/* Galería: una tira de fotos a la misma altura */
+.titulo-chico{font:400 clamp(30px,3.2vw,46px)/1.1 var(--display);letter-spacing:-.015em}
+.galeria{padding-top:clamp(48px,9svh,96px)}
+.galeria__cabeza{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:clamp(20px,3.6svh,36px)}
+.galeria__botones{display:none;gap:10px}
+.js .galeria__botones{display:flex}
+.galeria__botones button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--marsala);border-radius:50%;background:none;color:var(--marsala);cursor:pointer;transition:background-color .3s,color .3s,opacity .3s}
+.galeria__botones button:first-child svg{transform:scaleX(-1)}
+.galeria__botones button:hover{background:var(--marsala);color:var(--blanco)}
+.galeria__botones button:disabled{opacity:.3;pointer-events:none}
+.tira{display:flex;gap:8px;padding-inline:var(--lado);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--lado);scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira img{flex:none;width:auto;height:clamp(340px,64svh,600px);scroll-snap-align:start;object-fit:cover;max-width:78vw}
+
+/* Opiniones */
+.resenas{padding-block:clamp(56px,10svh,110px) clamp(48px,9svh,96px)}
+.resenas__cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;margin-bottom:clamp(24px,4svh,40px)}
 .resenas ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,52px)}
-.resenas li{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding-top:22px;border-top:3px solid var(--marsala)}
-.resenas blockquote{margin:0;font:400 clamp(24px,2.1vw,31px)/1.25 var(--display);text-wrap:balance}
-.resenas li strong{display:block;color:var(--tinta)}
+.resenas li{display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid rgba(149,82,66,.3)}
+.estrellas{display:flex;gap:3px;color:var(--marsala)}
+.resenas blockquote{margin:0;font:400 clamp(23px,2vw,29px)/1.28 var(--display);text-wrap:pretty}
+.persona{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:6px}
+.persona img,.persona__inicial{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover}
+.persona__inicial{display:grid;place-items:center;background:var(--marsala);color:var(--blanco);font:400 27px/1 var(--display)}
+.persona p{color:var(--marsala);line-height:1.35}
+.persona strong{display:block;color:var(--tinta)}
 
 /* Visitanos */
 .visitanos .filete{color:var(--marsala)}
@@ -198,7 +215,8 @@ dl,dd{margin:0}
 .visitanos .titulo{font-size:clamp(42px,min(5vw,10svh),84px)}
 .visitanos address{font-size:var(--t-lead);line-height:1.6;margin-bottom:clamp(28px,5svh,44px)}
 .enlace{display:inline-flex;align-items:center;gap:14px;min-height:44px;color:var(--marsala);font-weight:600;font-size:18px;text-underline-offset:6px}
-.visitanos__fotos{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;align-self:stretch;min-height:min(84svh,740px)}
+.mapa{align-self:stretch;min-height:min(84svh,740px);background:#ece6e2}
+.mapa iframe{display:block;width:100%;height:100%;border:0}
 
 .pie{background:var(--marsala);color:var(--blanco)}
 .pie__inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;padding-block:22px}
@@ -210,7 +228,7 @@ dl,dd{margin:0}
   .formacion__texto,.visitanos__texto{padding:52px var(--margen)}
   .formacion__foto{min-height:min(60svh,112vw)}
   .formacion__foto img{object-position:50% 26%}
-  .visitanos__fotos{min-height:min(48svh,96vw)}
+  .mapa{height:min(64svh,480px);min-height:0}
   .ramas{width:130vw;right:-50vw;bottom:-30vw}
   .pie__inner{gap:2px 24px}
   .carta__cuerpo,.resenas ul{grid-template-columns:minmax(0,1fr)}

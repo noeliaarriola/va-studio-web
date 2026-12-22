@@ -55,6 +55,14 @@ addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAn
 addEventListener('resize', mover)
 mover()
 
+// Galería: flechas
+const tira = $('.tira'), flechas = document.querySelectorAll('[data-mover]')
+const estado = () => { flechas[0].disabled = tira.scrollLeft < 8; flechas[1].disabled = tira.scrollLeft > tira.scrollWidth - tira.clientWidth - 8 }
+flechas.forEach((f) => f.addEventListener('click', () => tira.scrollBy({ left: f.dataset.mover * tira.clientWidth * 0.6, behavior: quieto ? 'auto' : 'smooth' })))
+tira.addEventListener('scroll', estado, { passive: true })
+addEventListener('resize', estado); addEventListener('load', estado)
+estado()
+
 // Partículas de luz del hero (WebGL)
 function luz(caja) {
   const canvas = document.createElement('canvas')
